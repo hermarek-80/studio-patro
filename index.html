@@ -16,7 +16,6 @@
 :root{color-scheme:light;--bg:#fff;--ink:#231c18;--mut:#8a817b;--line:#e4dfdb;--stone:#dfdbd7;
   --f:"elza","Hanken Grotesk",system-ui,sans-serif;--pad:max(4vw,18px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -52,7 +51,7 @@ main{padding:0 var(--pad)}
 .dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-bottom:28px}
 .dhead h1{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 .dhead span{color:var(--mut);font-size:17px}
-.hero{aspect-ratio:16/9;background:var(--stone);overflow:hidden}
+.hero{aspect-ratio:16/9;overflow:hidden}
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:clamp(36px,5vw,64px) 0}
 .info h2{margin:0 0 14px;font-size:15px;font-weight:400;color:var(--mut)}
 dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px solid var(--line)}
@@ -87,7 +86,20 @@ footer p b{display:block;font-weight:400;color:#f3efec;margin-bottom:4px}
   .hero{aspect-ratio:4/3}
 }
 @media(max-width:420px){nav{gap:14px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph img{transition:none}}
+/* přechody mezi stránkami */
+.hero img{view-transition-name:hero}
+::view-transition-group(hero){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(root){animation:vt-out .25s ease both}
+::view-transition-new(root){animation:vt-in .45s .1s ease both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+.enter .dhead,.enter .info,.enter .gal,.enter .next{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.enter .info{animation-delay:.12s}.enter .gal{animation-delay:.2s}.enter .next{animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+main.fade{opacity:0}main{transition:opacity .25s ease}
+@media(prefers-reduced-motion:reduce){.card .ph img,main{transition:none}.enter *{animation:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -152,9 +164,12 @@ const $=id=>document.getElementById(id);
 $('grid').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="ph"><img src="${src(p.c)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cap"><span>${esc(p.t)}</span><span>${esc(p.y)}</span></div></a>`).join('');
 
 const row=([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+let homeY=0, wasDet=false;
+const top0=y=>window.scrollTo({top:y,left:0,behavior:'instant'});
 function show(){
   const h=location.hash.slice(1), i=P.findIndex(p=>p.id===h);
   const det=i>-1;
+  if(det&&!wasDet) homeY=window.scrollY;
   $('v-home').hidden=det; $('v-detail').hidden=!det;
   document.querySelector('nav a[data-n]').classList.toggle('on',!det&&!h);
   if(det){
@@ -166,14 +181,39 @@ function show(){
     $('d-p').innerHTML=p.p.map(row).join('');
     $('d-g').innerHTML=p.g.map((g,j)=>`<figure class="${j===2?'w':''}"><img src="${src(g)}" alt="${esc(p.t)} – fotografie ${j+2}" loading="lazy"></figure>`).join('');
     $('d-n').href='#'+n.id; $('d-n').querySelector('b').textContent=n.t+' →';
-    window.scrollTo(0,0);
+    const v=$('v-detail'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
+    top0(0);
   }else{
     document.title='studio patro';
-    if(!h) window.scrollTo(0,0);
-    else{const t=$(h); if(t) t.scrollIntoView();}
+    if(!h) top0(wasDet?homeY:0);
+    else{const t=$(h); if(t) t.scrollIntoView({behavior:wasDet?'instant':'smooth'});}
+  }
+  wasDet=det;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const cardImg=id=>document.querySelector(`.card[href="#${id}"] img`);
+let last=location.hash.slice(1);
+function route(){
+  const to=location.hash.slice(1), from=last; last=to;
+  const isP=id=>P.some(p=>p.id===id);
+  if(!isP(to)&&!isP(from)){show();return;}           // jen kotvy na úvodu
+  if(reduce.matches){show();return;}
+  if(document.startViewTransition){
+    // fotka z mřížky se „přelije“ do velké fotky v detailu a zpět
+    const a=isP(to)&&!isP(from)?cardImg(to):null;
+    if(a) a.style.viewTransitionName='hero';
+    const t=document.startViewTransition(()=>{
+      if(a) a.style.viewTransitionName='';
+      show();
+      if(!isP(to)&&isP(from)){const b=cardImg(from); if(b) b.style.viewTransitionName='hero';}
+    });
+    t.finished.finally(()=>{const b=cardImg(from); if(b) b.style.viewTransitionName='';});
+  }else{
+    const m=document.querySelector('main'); m.classList.add('fade');
+    setTimeout(()=>{show(); requestAnimationFrame(()=>m.classList.remove('fade'));},250);
   }
 }
-addEventListener('hashchange',show); show();
+addEventListener('hashchange',route); show();
 }
 </script>
 </body>
