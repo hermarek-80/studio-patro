@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studio patro</title>
+<link rel="stylesheet" href="https://use.typekit.net/crp4glo.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+/* VOICE: tiché, střídmé, architektonické — fotky mluví, text jen popisuje
+   IDEA: portfolio jako list výkresové dokumentace; čisté plochy, tenké linky, popisky
+   PICTURE: velké náhledy projektů v mřížce, detail s velkou fotkou
+   COLOUR and TYPE: bílá, teplá čerň z vizitek, šedobéžová z mockupu; Elza (fallback Hanken Grotesk)
+   LAYOUT: logo + navigace, mřížka 2 sloupce, detail: hero, meta + tým, galerie */
+:root{color-scheme:light;--bg:#fff;--ink:#231c18;--mut:#8a817b;--line:#e4dfdb;--stone:#dfdbd7;
+  --f:"elza","Hanken Grotesk",system-ui,sans-serif;--pad:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad)}
+.logo{display:block;width:clamp(128px,14vw,168px);line-height:0}
+.logo svg{width:100%;height:auto}
+nav{display:flex;gap:clamp(16px,3vw,36px);font-size:15px}
+nav a{padding:10px 0;color:var(--mut);transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+main{padding:0 var(--pad)}
+.view[hidden]{display:none}
+
+/* úvod */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:clamp(40px,9vw,120px) 0 clamp(36px,6vw,80px)}
+.intro h1{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.intro p{margin:0;align-self:end;max-width:34em;color:var(--mut);font-size:17px}
+
+/* mřížka projektů */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(18px,2.4vw,32px)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
+.card .ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.card:hover .ph img{transform:scale(1.035)}
+.card .cap{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-size:15px}
+.card .cap span:last-child{color:var(--mut);white-space:nowrap}
+.card:nth-child(3n+1){grid-column:span 2}
+.card:nth-child(3n+1) .ph{aspect-ratio:16/8}
+.sample{margin:48px 0 0;font-size:13px;color:var(--mut)}
+
+/* detail */
+.back{display:inline-flex;gap:8px;padding:28px 0 18px;font-size:15px;color:var(--mut)}
+.back:hover{color:var(--ink)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-bottom:28px}
+.dhead h1{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.dhead span{color:var(--mut);font-size:17px}
+.hero{aspect-ratio:16/9;background:var(--stone);overflow:hidden}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:clamp(36px,5vw,64px) 0}
+.info h2{margin:0 0 14px;font-size:15px;font-weight:400;color:var(--mut)}
+dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.gal figure{margin:0;background:var(--stone);overflow:hidden;aspect-ratio:4/5}
+.gal figure.w{grid-column:span 2;aspect-ratio:16/9}
+.next{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:clamp(48px,7vw,96px);padding:28px 0;border-top:1px solid var(--line);font-size:clamp(20px,2.4vw,28px);font-weight:300}
+.next small{font-size:15px;color:var(--mut)}
+.next:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.next b{font-weight:300}
+
+/* patička */
+footer{margin-top:clamp(64px,9vw,128px);padding:clamp(40px,6vw,72px) var(--pad) 28px;background:var(--ink);color:#f3efec}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
+.claim{font-size:clamp(28px,3.6vw,44px);font-weight:300;line-height:1.05;margin:0}
+footer p{margin:0;color:#b9b0aa;font-size:15px}
+footer p b{display:block;font-weight:400;color:#f3efec;margin-bottom:4px}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:clamp(48px,7vw,96px);font-size:13px;color:#8f8680}
+.fbot .logo{width:120px;color:#f3efec}
+
+@media(max-width:760px){
+  .intro,.info{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .card:nth-child(3n+1){grid-column:auto}
+  .card:nth-child(3n+1) .ph{aspect-ratio:4/3}
+  .gal{grid-template-columns:minmax(0,1fr)}
+  .gal figure.w{grid-column:auto;aspect-ratio:4/3}
+  .gal figure{aspect-ratio:4/5}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .hero{aspect-ratio:4/3}
+}
+@media(max-width:420px){nav{gap:14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="studio patro – úvod"><svg xmlns="http://www.w3.org/2000/svg" viewBox="216 233 410 77" fill="currentColor"><path d="M 217.70 294.78 L 222.62 294.78 C 223.60 301.33 228.19 304.20 234.98 304.20 C 241.54 304.20 245.96 301.50 245.96 296.17 C 245.96 291.34 242.02 289.62 233.91 288.14 C 224.91 286.51 219.42 283.88 219.42 276.26 C 219.42 269.22 225.56 264.47 234.24 264.47 C 243.17 264.47 249.07 268.89 250.05 277.00 L 245.14 277.00 C 244.24 271.35 240.15 268.57 234.24 268.57 C 228.34 268.57 224.25 271.52 224.25 276.11 C 224.25 280.85 227.69 282.57 235.71 283.96 C 244.98 285.53 250.96 288.23 250.96 295.76 C 250.96 303.63 244.40 308.37 234.82 308.37 C 225.48 308.37 218.68 303.79 217.70 294.78"/><path d="M 262.48 297.41 L 262.48 269.55 L 253.78 269.55 L 253.78 265.45 L 262.48 265.45 L 262.48 252.51 L 267.39 252.51 L 267.39 265.45 L 279.75 265.45 L 279.75 269.55 L 267.39 269.55 L 267.39 296.67 C 267.39 301.58 269.11 304.11 275.01 304.11 C 276.48 304.11 278.69 303.71 280.16 303.30 L 280.16 307.57 C 278.53 307.96 276.14 308.37 274.42 308.37 C 266.57 308.37 262.48 304.69 262.48 297.41"/><path d="M 287.60 292.56 L 287.60 265.45 L 292.51 265.45 L 292.51 291.67 C 292.51 299.37 295.71 304.04 303.24 304.04 C 311.10 304.04 315.53 297.98 315.53 289.21 L 315.53 265.45 L 320.45 265.45 L 320.45 307.39 L 315.62 307.39 L 315.53 299.86 C 313.32 304.78 308.48 308.37 302.01 308.37 C 292.43 308.37 287.60 302.39 287.60 292.56"/><path d="M 362.10 287.25 L 362.10 285.60 C 362.10 275.12 356.77 268.81 347.59 268.81 C 338.91 268.81 333.91 275.12 333.91 285.60 L 333.91 287.25 C 333.91 297.65 338.83 304.04 347.59 304.04 C 356.85 304.04 362.10 297.65 362.10 287.25 M 328.84 287.25 L 328.84 285.60 C 328.84 272.91 335.80 264.47 346.94 264.47 C 354.88 264.47 359.71 268.81 361.84 273.40 L 361.84 246.77 L 366.76 246.77 L 366.76 307.39 L 362.17 307.39 L 362.10 298.87 C 360.12 303.55 355.21 308.37 346.94 308.37 C 335.96 308.37 328.84 300.02 328.84 287.25"/><path d="M 382.28 307.39 L 377.37 307.39 L 377.37 265.45 L 382.28 265.45 Z M 382.35 258.25 L 377.20 258.25 L 377.20 246.77 L 382.35 246.77 Z M 382.35 258.25"/><path d="M 424.61 287.25 L 424.61 285.60 C 424.61 275.12 419.45 268.81 410.28 268.81 C 401.03 268.81 395.85 275.12 395.85 285.60 L 395.85 287.25 C 395.85 297.73 401.03 304.04 410.28 304.04 C 419.45 304.04 424.61 297.73 424.61 287.25 M 390.78 287.25 L 390.78 285.60 C 390.78 272.74 398.31 264.47 410.28 264.47 C 422.16 264.47 429.69 272.74 429.69 285.60 L 429.69 287.25 C 429.69 300.10 422.16 308.37 410.28 308.37 C 398.31 308.37 390.78 300.10 390.78 287.25"/><path d="M 478.30 269.68 L 478.30 268.03 C 478.30 257.55 473.39 251.24 464.62 251.24 C 455.36 251.24 450.20 257.55 450.20 268.03 L 450.20 269.68 C 450.20 280.16 455.44 286.47 464.54 286.47 C 473.39 286.47 478.30 280.08 478.30 269.68 M 445.46 307.39 L 445.46 247.89 L 450.05 247.89 L 450.20 256.41 C 452.09 251.73 457.01 246.90 465.36 246.90 C 476.33 246.90 483.38 255.26 483.38 268.03 L 483.38 269.68 C 483.38 282.45 476.33 290.81 465.28 290.81 C 457.25 290.81 452.50 286.30 450.37 281.80 L 450.37 307.39 Z M 445.46 307.39"/><path d="M 518.08 274.34 L 518.08 269.10 L 501.36 271.88 C 496.69 272.62 494.65 275.16 494.65 279.10 C 494.65 283.52 497.83 286.55 503.74 286.55 C 511.44 286.55 518.08 281.47 518.08 274.34 M 489.65 279.17 C 489.65 273.36 493.09 269.10 499.81 267.96 L 518.08 264.92 L 518.08 260.83 C 518.08 254.52 513.73 251 507.34 251 C 501.12 251 496.61 254.19 495.96 259.93 L 491.12 259.93 C 492.02 251.82 498.09 246.90 507.42 246.90 C 517.41 246.90 522.91 252.89 522.91 261.07 L 522.91 289.83 L 518.24 289.83 L 518.15 282.62 C 515.45 287.87 509.80 290.81 503.40 290.81 C 494.89 290.81 489.65 285.98 489.65 279.17"/><path d="M 536.63 279.84 L 536.63 251.98 L 527.93 251.98 L 527.93 247.89 L 536.63 247.89 L 536.63 234.94 L 541.54 234.94 L 541.54 247.89 L 553.91 247.89 L 553.91 251.98 L 541.54 251.98 L 541.54 279.10 C 541.54 284.01 543.26 286.55 549.16 286.55 C 550.62 286.55 552.84 286.14 554.32 285.73 L 554.32 290 C 552.68 290.39 550.30 290.81 548.58 290.81 C 540.72 290.81 536.63 287.13 536.63 279.84"/><path d="M 562.08 289.83 L 562.08 247.89 L 566.82 247.89 L 566.91 256.41 C 569.20 250.50 574.04 246.90 580.26 246.90 C 580.83 246.90 581.49 246.90 582.23 247.06 L 582.23 251.98 C 581.40 251.91 580.92 251.91 580.18 251.91 C 572.39 251.91 567 256.89 567 266.73 L 567 289.83 Z M 562.08 289.83"/><path d="M 618.99 269.68 L 618.99 268.03 C 618.99 257.55 613.83 251.24 604.65 251.24 C 595.40 251.24 590.23 257.55 590.23 268.03 L 590.23 269.68 C 590.23 280.16 595.40 286.47 604.65 286.47 C 613.83 286.47 618.99 280.16 618.99 269.68 M 585.16 269.68 L 585.16 268.03 C 585.16 255.17 592.69 246.90 604.65 246.90 C 616.53 246.90 624.07 255.17 624.07 268.03 L 624.07 269.68 C 624.07 282.54 616.53 290.81 604.65 290.81 C 592.69 290.81 585.16 282.54 585.16 269.68"/></svg></a>
+  <nav><a href="#" data-n="p">Projekty</a><a href="#atelier">Ateliér</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+
+<main>
+  <section class="view" id="v-home">
+    <div class="intro" id="atelier">
+      <h1>Standard bydlení o&nbsp;patro výš.</h1>
+      <p>Studio patro je architektonický ateliér. Navrhujeme rodinné domy, byty a&nbsp;interiéry, od první skici po poslední detail na stavbě.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="sample">Projekty, texty a fotografie jsou zatím ukázkové.</p>
+  </section>
+
+  <section class="view" id="v-detail" hidden>
+    <a class="back" href="#">← Všechny projekty</a>
+    <div class="dhead"><h1 id="d-t"></h1><span id="d-s"></span></div>
+    <div class="hero"><img id="d-h" alt=""></div>
+    <div class="info">
+      <div><h2>O projektu</h2><dl id="d-m"></dl></div>
+      <div><h2>Na projektu se podíleli</h2><dl id="d-p"></dl></div>
+    </div>
+    <div class="gal" id="d-g"></div>
+    <a class="next" id="d-n" href="#"><small>Další projekt</small><b></b></a>
+  </section>
+</main>
+
+<footer id="kontakt">
+  <div class="fgrid">
+    <p class="claim">nedržíme se při&nbsp;zemi</p>
+    <p><b>Ing. arch. Michal Juřík</b>jurik@studiopatro.cz<br>+420 721 408 081</p>
+    <p><b>Ing. arch. Lenka Čambalová</b>cambalova@studiopatro.cz<br>+420 607 732 345</p>
+  </div>
+  <div class="fbot"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="216 233 410 77" fill="currentColor"><path d="M 217.70 294.78 L 222.62 294.78 C 223.60 301.33 228.19 304.20 234.98 304.20 C 241.54 304.20 245.96 301.50 245.96 296.17 C 245.96 291.34 242.02 289.62 233.91 288.14 C 224.91 286.51 219.42 283.88 219.42 276.26 C 219.42 269.22 225.56 264.47 234.24 264.47 C 243.17 264.47 249.07 268.89 250.05 277.00 L 245.14 277.00 C 244.24 271.35 240.15 268.57 234.24 268.57 C 228.34 268.57 224.25 271.52 224.25 276.11 C 224.25 280.85 227.69 282.57 235.71 283.96 C 244.98 285.53 250.96 288.23 250.96 295.76 C 250.96 303.63 244.40 308.37 234.82 308.37 C 225.48 308.37 218.68 303.79 217.70 294.78"/><path d="M 262.48 297.41 L 262.48 269.55 L 253.78 269.55 L 253.78 265.45 L 262.48 265.45 L 262.48 252.51 L 267.39 252.51 L 267.39 265.45 L 279.75 265.45 L 279.75 269.55 L 267.39 269.55 L 267.39 296.67 C 267.39 301.58 269.11 304.11 275.01 304.11 C 276.48 304.11 278.69 303.71 280.16 303.30 L 280.16 307.57 C 278.53 307.96 276.14 308.37 274.42 308.37 C 266.57 308.37 262.48 304.69 262.48 297.41"/><path d="M 287.60 292.56 L 287.60 265.45 L 292.51 265.45 L 292.51 291.67 C 292.51 299.37 295.71 304.04 303.24 304.04 C 311.10 304.04 315.53 297.98 315.53 289.21 L 315.53 265.45 L 320.45 265.45 L 320.45 307.39 L 315.62 307.39 L 315.53 299.86 C 313.32 304.78 308.48 308.37 302.01 308.37 C 292.43 308.37 287.60 302.39 287.60 292.56"/><path d="M 362.10 287.25 L 362.10 285.60 C 362.10 275.12 356.77 268.81 347.59 268.81 C 338.91 268.81 333.91 275.12 333.91 285.60 L 333.91 287.25 C 333.91 297.65 338.83 304.04 347.59 304.04 C 356.85 304.04 362.10 297.65 362.10 287.25 M 328.84 287.25 L 328.84 285.60 C 328.84 272.91 335.80 264.47 346.94 264.47 C 354.88 264.47 359.71 268.81 361.84 273.40 L 361.84 246.77 L 366.76 246.77 L 366.76 307.39 L 362.17 307.39 L 362.10 298.87 C 360.12 303.55 355.21 308.37 346.94 308.37 C 335.96 308.37 328.84 300.02 328.84 287.25"/><path d="M 382.28 307.39 L 377.37 307.39 L 377.37 265.45 L 382.28 265.45 Z M 382.35 258.25 L 377.20 258.25 L 377.20 246.77 L 382.35 246.77 Z M 382.35 258.25"/><path d="M 424.61 287.25 L 424.61 285.60 C 424.61 275.12 419.45 268.81 410.28 268.81 C 401.03 268.81 395.85 275.12 395.85 285.60 L 395.85 287.25 C 395.85 297.73 401.03 304.04 410.28 304.04 C 419.45 304.04 424.61 297.73 424.61 287.25 M 390.78 287.25 L 390.78 285.60 C 390.78 272.74 398.31 264.47 410.28 264.47 C 422.16 264.47 429.69 272.74 429.69 285.60 L 429.69 287.25 C 429.69 300.10 422.16 308.37 410.28 308.37 C 398.31 308.37 390.78 300.10 390.78 287.25"/><path d="M 478.30 269.68 L 478.30 268.03 C 478.30 257.55 473.39 251.24 464.62 251.24 C 455.36 251.24 450.20 257.55 450.20 268.03 L 450.20 269.68 C 450.20 280.16 455.44 286.47 464.54 286.47 C 473.39 286.47 478.30 280.08 478.30 269.68 M 445.46 307.39 L 445.46 247.89 L 450.05 247.89 L 450.20 256.41 C 452.09 251.73 457.01 246.90 465.36 246.90 C 476.33 246.90 483.38 255.26 483.38 268.03 L 483.38 269.68 C 483.38 282.45 476.33 290.81 465.28 290.81 C 457.25 290.81 452.50 286.30 450.37 281.80 L 450.37 307.39 Z M 445.46 307.39"/><path d="M 518.08 274.34 L 518.08 269.10 L 501.36 271.88 C 496.69 272.62 494.65 275.16 494.65 279.10 C 494.65 283.52 497.83 286.55 503.74 286.55 C 511.44 286.55 518.08 281.47 518.08 274.34 M 489.65 279.17 C 489.65 273.36 493.09 269.10 499.81 267.96 L 518.08 264.92 L 518.08 260.83 C 518.08 254.52 513.73 251 507.34 251 C 501.12 251 496.61 254.19 495.96 259.93 L 491.12 259.93 C 492.02 251.82 498.09 246.90 507.42 246.90 C 517.41 246.90 522.91 252.89 522.91 261.07 L 522.91 289.83 L 518.24 289.83 L 518.15 282.62 C 515.45 287.87 509.80 290.81 503.40 290.81 C 494.89 290.81 489.65 285.98 489.65 279.17"/><path d="M 536.63 279.84 L 536.63 251.98 L 527.93 251.98 L 527.93 247.89 L 536.63 247.89 L 536.63 234.94 L 541.54 234.94 L 541.54 247.89 L 553.91 247.89 L 553.91 251.98 L 541.54 251.98 L 541.54 279.10 C 541.54 284.01 543.26 286.55 549.16 286.55 C 550.62 286.55 552.84 286.14 554.32 285.73 L 554.32 290 C 552.68 290.39 550.30 290.81 548.58 290.81 C 540.72 290.81 536.63 287.13 536.63 279.84"/><path d="M 562.08 289.83 L 562.08 247.89 L 566.82 247.89 L 566.91 256.41 C 569.20 250.50 574.04 246.90 580.26 246.90 C 580.83 246.90 581.49 246.90 582.23 247.06 L 582.23 251.98 C 581.40 251.91 580.92 251.91 580.18 251.91 C 572.39 251.91 567 256.89 567 266.73 L 567 289.83 Z M 562.08 289.83"/><path d="M 618.99 269.68 L 618.99 268.03 C 618.99 257.55 613.83 251.24 604.65 251.24 C 595.40 251.24 590.23 257.55 590.23 268.03 L 590.23 269.68 C 590.23 280.16 595.40 286.47 604.65 286.47 C 613.83 286.47 618.99 280.16 618.99 269.68 M 585.16 269.68 L 585.16 268.03 C 585.16 255.17 592.69 246.90 604.65 246.90 C 616.53 246.90 624.07 255.17 624.07 268.03 L 624.07 269.68 C 624.07 282.54 616.53 290.81 604.65 290.81 C 592.69 290.81 585.16 282.54 585.16 269.68"/></svg></span><span>Pančava 160, Zlín – Příluky · © 2026 studio patro · studiopatro.cz</span></div>
+</footer>
+
+<script>
+{
+const L='Ing. arch. Lenka Čambalová', M='Ing. arch. Michal Juřík';
+const P=[
+ {id:'dum-pod-lesem',t:'Rodinný dům Pod Lesem',m:'Zlín',y:'2025',typ:'Novostavba rodinného domu',a:'214 m²',st:'Realizováno',c:'c1',g:['c3','c2','c4'],
+  p:[['Hlavní architekt',L],['Spolupráce',M],['Interiér',L],['Vizualizace','studio patro']]},
+ {id:'vila-lesna',t:'Interiér vily Lešná',m:'Lešná',y:'2025',typ:'Interiér rodinné vily',a:'180 m²',st:'Ve výstavbě',c:'b1',g:['b2','a3','c4'],
+  p:[['Hlavní architekt',M],['Interiér',L],['Výběr svítidel',L]]},
+ {id:'satna-otrokovice',t:'Šatna a ložnice Otrokovice',m:'Otrokovice',y:'2024',typ:'Interiér bytu',a:'38 m²',st:'Realizováno',c:'a1',g:['a3','a2','c4'],
+  p:[['Hlavní architekt',L],['Truhlářské detaily',M]]},
+ {id:'jidelna-stipa',t:'Kuchyň a jídelna Štípa',m:'Zlín – Štípa',y:'2024',typ:'Rekonstrukce interiéru',a:'64 m²',st:'Realizováno',c:'b3',g:['b2','a2','b1'],
+  p:[['Hlavní architekt',M],['Spolupráce',L]]},
+ {id:'byt-jizni-svahy',t:'Byt Jižní Svahy',m:'Zlín',y:'2023',typ:'Rekonstrukce bytu 3+kk',a:'82 m²',st:'Realizováno',c:'c4',g:['c3','c2','c1'],
+  p:[['Hlavní architekt',L],['Spolupráce',M],['Projektová dokumentace',M]]},
+ {id:'penthouse-malenovice',t:'Penthouse Malenovice',m:'Zlín – Malenovice',y:'2023',typ:'Interiér střešního bytu',a:'126 m²',st:'Studie',c:'a2',g:['a1','a3','b3'],
+  p:[['Hlavní architekt',M],['Interiér',L]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=n=>'img/'+n+'.jpg';
+const $=id=>document.getElementById(id);
+
+$('grid').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="ph"><img src="${src(p.c)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cap"><span>${esc(p.t)}</span><span>${esc(p.y)}</span></div></a>`).join('');
+
+const row=([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+function show(){
+  const h=location.hash.slice(1), i=P.findIndex(p=>p.id===h);
+  const det=i>-1;
+  $('v-home').hidden=det; $('v-detail').hidden=!det;
+  document.querySelector('nav a[data-n]').classList.toggle('on',!det&&!h);
+  if(det){
+    const p=P[i], n=P[(i+1)%P.length];
+    document.title=p.t+' – studio patro';
+    $('d-t').textContent=p.t; $('d-s').textContent=p.m+', '+p.y;
+    $('d-h').src=src(p.c); $('d-h').alt=p.t;
+    $('d-m').innerHTML=[['Místo',p.m],['Rok',p.y],['Typ',p.typ],['Plocha',p.a],['Stav',p.st]].map(row).join('');
+    $('d-p').innerHTML=p.p.map(row).join('');
+    $('d-g').innerHTML=p.g.map((g,j)=>`<figure class="${j===2?'w':''}"><img src="${src(g)}" alt="${esc(p.t)} – fotografie ${j+2}" loading="lazy"></figure>`).join('');
+    $('d-n').href='#'+n.id; $('d-n').querySelector('b').textContent=n.t+' →';
+    window.scrollTo(0,0);
+  }else{
+    document.title='studio patro';
+    if(!h) window.scrollTo(0,0);
+    else{const t=$(h); if(t) t.scrollIntoView();}
+  }
+}
+addEventListener('hashchange',show); show();
+}
+</script>
+</body>
+</html>
