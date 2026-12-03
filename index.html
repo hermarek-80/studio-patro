@@ -53,12 +53,13 @@ main{padding:0 var(--pad)}
 .dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-bottom:28px}
 .dhead h1{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 .dhead span{color:var(--mut);font-size:17px}
-.hero{aspect-ratio:16/9;overflow:hidden}
+.hero{aspect-ratio:3/2;overflow:hidden}
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:clamp(36px,5vw,64px) 0}
 .info h2{margin:0 0 14px;font-size:15px;font-weight:400;color:var(--mut)}
 dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px solid var(--line)}
 dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
 dt{color:var(--mut)}
+.gal:empty{display:none}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
 .gal figure{margin:0;background:var(--stone);overflow:hidden;aspect-ratio:4/5}
 .gal figure.w{grid-column:span 2;aspect-ratio:16/9}
@@ -118,7 +119,7 @@ main.fade{opacity:0}main{transition:opacity .25s ease}
       <p>Jsme (nejen) architektonický ateliér. Navrhujeme rodinné domy, byty a&nbsp;interiéry, od první skici po poslední detail na stavbě.<br>Ale také firemní identity, weby, prostory i&nbsp;pohyblivý obraz.</p>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="sample">Projekty, texty a fotografie jsou zatím ukázkové.</p>
+    <p class="sample">Názvy a údaje projektů jsou zatím ukázkové.</p>
   </section>
 
   <section class="view" id="v-detail" hidden>
@@ -147,17 +148,19 @@ main.fade{opacity:0}main{transition:opacity .25s ease}
 {
 const L='Ing. arch. Lenka Čambalová', M='Ing. arch. Michal Juřík';
 const P=[
- {id:'dum-pod-lesem',t:'Rodinný dům Pod Lesem',m:'Zlín',y:'2025',typ:'Novostavba rodinného domu',a:'214 m²',st:'Realizováno',c:'c1',g:['c3','c2','c4'],
-  p:[['Hlavní architekt',L],['Spolupráce',M],['Interiér',L],['Vizualizace','studio patro']]},
- {id:'vila-lesna',t:'Interiér vily Lešná',m:'Lešná',y:'2025',typ:'Interiér rodinné vily',a:'180 m²',st:'Ve výstavbě',c:'b1',g:['b2','a3','c4'],
-  p:[['Hlavní architekt',M],['Interiér',L],['Výběr svítidel',L]]},
- {id:'satna-otrokovice',t:'Šatna a ložnice Otrokovice',m:'Otrokovice',y:'2024',typ:'Interiér bytu',a:'38 m²',st:'Realizováno',c:'a1',g:['a3','a2','c4'],
+ {id:'radove-domy',t:'Řadové domy',m:'Zlín',y:'2025',typ:'Novostavba řadových domů',a:'4 × 128 m²',st:'Projekt',c:'radove-domy',g:[],
+  p:[['Hlavní architekt',M],['Spolupráce',L],['Vizualizace','studio patro']]},
+ {id:'koupelna',t:'Koupelna rodinného domu',m:'Zlín',y:'2025',typ:'Interiér koupelny',a:'9 m²',st:'Realizováno',c:'koupelna',g:[],
+  p:[['Hlavní architekt',L],['Spolupráce',M]]},
+ {id:'podkrovi-schodiste',t:'Podkroví se schodištěm',m:'Otrokovice',y:'2025',typ:'Rekonstrukce podkroví',a:'96 m²',st:'Studie',c:'schodiste',g:[],
+  p:[['Hlavní architekt',L],['Interiér',L],['Projektová dokumentace',M]]},
+ {id:'dvojdum-zahrada',t:'Dvojdům se zahradou',m:'Zlín – Příluky',y:'2024',typ:'Novostavba dvojdomu',a:'2 × 142 m²',st:'Projekt',c:'dvojdum',g:[],
+  p:[['Hlavní architekt',M],['Spolupráce',L],['Vizualizace','studio patro']]},
+ {id:'byt-3kk',t:'Byt 3+kk',m:'Zlín',y:'2024',typ:'Interiér bytu',a:'78 m²',st:'Realizováno',c:'kuchyne',g:[],
+  p:[['Hlavní architekt',L],['Spolupráce',M]]},
+ {id:'interier-rd',t:'Interiér rodinného domu',m:'Lešná',y:'2024',typ:'Interiér rodinného domu',a:'165 m²',st:'Ve výstavbě',c:'obyvak',g:[],
   p:[['Hlavní architekt',L],['Truhlářské detaily',M]]},
- {id:'jidelna-stipa',t:'Kuchyň a jídelna Štípa',m:'Zlín – Štípa',y:'2024',typ:'Rekonstrukce interiéru',a:'64 m²',st:'Realizováno',c:'b3',g:['b2','a2','b1'],
-  p:[['Hlavní architekt',M],['Spolupráce',L]]},
- {id:'byt-jizni-svahy',t:'Byt Jižní Svahy',m:'Zlín',y:'2023',typ:'Rekonstrukce bytu 3+kk',a:'82 m²',st:'Realizováno',c:'c4',g:['c3','c2','c1'],
-  p:[['Hlavní architekt',L],['Spolupráce',M],['Projektová dokumentace',M]]},
- {id:'penthouse-malenovice',t:'Penthouse Malenovice',m:'Zlín – Malenovice',y:'2023',typ:'Interiér střešního bytu',a:'126 m²',st:'Studie',c:'a2',g:['a1','a3','b3'],
+ {id:'byt-s-vyhledem',t:'Byt s výhledem na město',m:'Zlín',y:'2023',typ:'Interiér bytu',a:'84 m²',st:'Realizováno',c:'byt-vyhled',g:[],
   p:[['Hlavní architekt',M],['Interiér',L]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
