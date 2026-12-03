@@ -54,6 +54,9 @@ main{padding:0 var(--pad)}
 .dhead h1{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 .dhead span{color:var(--mut);font-size:17px}
 .hero{aspect-ratio:3/2;overflow:hidden}
+.desc{max-width:44em;padding-top:clamp(32px,4.5vw,56px);font-size:18px;line-height:1.6}
+.desc p{margin:0 0 1em}.desc a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.info [hidden]{display:none}
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:clamp(36px,5vw,64px) 0}
 .info h2{margin:0 0 14px;font-size:15px;font-weight:400;color:var(--mut)}
 dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px solid var(--line)}
@@ -99,7 +102,7 @@ footer p b{display:block;font-weight:400;color:#f3efec;margin-bottom:4px}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 .enter .dhead,.enter .info,.enter .gal,.enter .next{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.enter .info{animation-delay:.12s}.enter .gal{animation-delay:.2s}.enter .next{animation-delay:.28s}
+.enter .desc{animation:rise .7s .08s cubic-bezier(.2,.7,.2,1) both}.enter .info{animation-delay:.12s}.enter .gal{animation-delay:.2s}.enter .next{animation-delay:.28s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 main.fade{opacity:0}main{transition:opacity .25s ease}
 @media(prefers-reduced-motion:reduce){.card .ph img,main{transition:none}.enter *{animation:none!important}
@@ -119,16 +122,16 @@ main.fade{opacity:0}main{transition:opacity .25s ease}
       <p>Jsme (nejen) architektonický ateliér. Navrhujeme rodinné domy, byty a&nbsp;interiéry, od první skici po poslední detail na stavbě.<br>Ale také firemní identity, weby, prostory i&nbsp;pohyblivý obraz.</p>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="sample">Názvy a údaje projektů jsou zatím ukázkové.</p>
   </section>
 
   <section class="view" id="v-detail" hidden>
     <a class="back" href="#">← Všechny projekty</a>
     <div class="dhead"><h1 id="d-t"></h1><span id="d-s"></span></div>
     <div class="hero"><img id="d-h" alt=""></div>
+    <div class="desc" id="d-d"></div>
     <div class="info">
       <div><h2>O projektu</h2><dl id="d-m"></dl></div>
-      <div><h2>Na projektu se podíleli</h2><dl id="d-p"></dl></div>
+      <div id="d-pw"><h2>Na projektu se podíleli</h2><dl id="d-p"></dl></div>
     </div>
     <div class="gal" id="d-g"></div>
     <p class="sample" id="d-note">Další fotografie jsou zatím ilustrační.</p>
@@ -148,27 +151,40 @@ main.fade{opacity:0}main{transition:opacity .25s ease}
 <script>
 {
 const L='Ing. arch. Lenka Čambalová', M='Ing. arch. Michal Juřík';
+const J='Ing. arch. Jan Martinek';
 const P=[
- {id:'radove-domy',t:'Řadové domy',m:'Zlín',y:'2025',typ:'Novostavba řadových domů',a:'4 × 128 m²',st:'Projekt',c:'radove-domy',g:['c3','c2','c4'],
-  p:[['Hlavní architekt',M],['Spolupráce',L],['Vizualizace','studio patro']]},
- {id:'koupelna',t:'Koupelna rodinného domu',m:'Zlín',y:'2025',typ:'Interiér koupelny',a:'9 m²',st:'Realizováno',c:'koupelna',g:['a3','a2','b1'],
-  p:[['Hlavní architekt',L],['Spolupráce',M]]},
- {id:'podkrovi-schodiste',t:'Podkroví se schodištěm',m:'Otrokovice',y:'2025',typ:'Rekonstrukce podkroví',a:'96 m²',st:'Studie',c:'schodiste',g:['c2','c3','c1'],
-  p:[['Hlavní architekt',L],['Interiér',L],['Projektová dokumentace',M]]},
- {id:'dvojdum-zahrada',t:'Dvojdům se zahradou',m:'Zlín – Příluky',y:'2024',typ:'Novostavba dvojdomu',a:'2 × 142 m²',st:'Projekt',c:'dvojdum',g:['b2','a3','b3'],
-  p:[['Hlavní architekt',M],['Spolupráce',L],['Vizualizace','studio patro']]},
- {id:'byt-3kk',t:'Byt 3+kk',m:'Zlín',y:'2024',typ:'Interiér bytu',a:'78 m²',st:'Realizováno',c:'kuchyne',g:['a1','b2','b1'],
-  p:[['Hlavní architekt',L],['Spolupráce',M]]},
- {id:'interier-rd',t:'Interiér rodinného domu',m:'Lešná',y:'2024',typ:'Interiér rodinného domu',a:'165 m²',st:'Ve výstavbě',c:'obyvak',g:['a3','c2','c4'],
-  p:[['Hlavní architekt',L],['Truhlářské detaily',M]]},
- {id:'byt-s-vyhledem',t:'Byt s výhledem na město',m:'Zlín',y:'2023',typ:'Interiér bytu',a:'84 m²',st:'Realizováno',c:'byt-vyhled',g:['b2','a2','b3'],
-  p:[['Hlavní architekt',M],['Interiér',L]]}
+ {id:'nedakonice',t:'Studie řadové zástavby v Nedakonicích',k:'Architektura',m:'Nedakonice',typ:'Studie řadové zástavby',c:'radove-domy',g:['c3','c2','c4'],
+  d:['Zadáním bylo navrhnout bydlení pro tři rodiny tak, aby nová výstavba přirozeně zapadla do venkovského charakteru obce.',
+     'Návrh respektuje místní tvarosloví a navazuje na tradiční styl vesnické zástavby – první podlaží tvoří kompaktní kubická hmota, druhé pak rozčleněné segmenty se sedlovou střechou. Díky tomu zástavba působí přívětivějším měřítkem a vytváří dojem tří menších domů navazujících na sebe.',
+     'Ve skutečnosti se jedná o efektivní řadovou výstavbu, která umožňuje plně využít potenciál daného pozemku.'],
+  p:[['Architektonický návrh',M],['Rendering',J]]},
+ {id:'rd-sykory',t:'RD Sýkory',k:'Interiér',typ:'Interiér rodinného domu',c:'koupelna',g:['a3','a2','b1'],
+  d:['Z hlavního obytného prostoru vstupujeme do hygienické předsíňky, která plynule navazuje na samostatnou toaletu. Celý prostor ladí s barevnou paletou interiéru domu. Vše ctí minimalistický design, promyšlené detaily a důraz na soulad s celkem.',
+     'Klíčovou roli zde hraje práce se světlem – díky flexibilnímu režimu osvětlení lze snadno měnit náladu prostoru podle potřeby.'],
+  p:[]},
+ {id:'batovsky-puldomek',t:'Návrh interiéru baťovského půldomku ve Zlíně',k:'Interiér',m:'Zlín',typ:'Návrh interiéru',c:'schodiste',g:['c2','c3','c1'],
+  d:['Kompletní návrh interiéru typického baťovského půldomku ve Zlíně – téma, kterému se ve městě architektury snad žádný architekt nevyhne. Projekt se zaměřuje na citlivou práci s minimálním prostorem a hledání rovnováhy mezi funkčností, estetikou a každodenním životem. Výsledkem je osobité, moderní a plně funkční bydlení pro mladý pár a několik koček. Minimalismus s respektem k historii, promyšlené detaily a současný životní styl v jednom.',
+     'Tuto proměnu můžete sledovat na [@vpuldomku](https://www.instagram.com/vpuldomku/).'],
+  p:[]},
+ {id:'dvojdomy-prstne',t:'Studie čtyř dvojdomů',k:'Architektura',m:'Zlín – Prštné',typ:'Studie dvojdomů',c:'dvojdum',g:['b2','a3','b3'],
+  d:['Studie čtyř dvojdomů v jedné z nejžádanějších lokalit Zlína.',
+     'Tato oblast v Prštném nabízí nejen velkolepý výhled, ale také svažitý terén, který jsme využili jako architektonickou výhodu. Návrh respektuje charakter nově vznikající zástavby, přičemž přináší moderní a funkční bydlení s důrazem na soukromí i výhledy.'],
+  p:[['Architektonický návrh',M],['Rendering',J]]},
+ {id:'byt-2kk',t:'Byt 2+kk – návrh rekonstrukce interiéru',k:'Interiér',typ:'Návrh rekonstrukce interiéru',c:'kuchyne',g:['a1','b2','b1'],
+  d:['Návrh interiéru kompaktního bytu pro investorku – aktivní babičku, která zde plánuje trávit čas se svými vnoučaty. I přes menší rozměry bytu jsme vytvořili plnohodnotný prostor pro každodenní život.',
+     'Funkční zóny jsou chytře propojené tak, aby maximálně využívaly dostupnou plochu. Součástí návrhu je světlá kuchyň s dostatkem pracovního prostoru pro každodenní vaření i pečení, samostatná ložnice s pracovním koutem a velkorysými úložnými prostory.',
+     'Celý interiér je laděn do světlých tónů v kombinaci s přírodními materiály – především dřevem – pro pocit domova a nadčasovosti.'],
+  p:[]},
+ {id:'klecanska-alej',t:'Domov v Klecanské aleji',k:'Interiér',m:'Klecany u Prahy',typ:'Návrh interiéru rodinného domu',c:'obyvak',g:['a3','c2','c4'],
+  d:['Návrh hlavního obytného prostoru pro rodinný dům v nově vznikající lokalitě Klecanské aleje u Prahy. Vize byla: na kompaktní ploše vytvořit vzdušný, maximálně funkční a esteticky vyvážený interiér.',
+     'Srdcem prostoru se stalo schodiště do druhého patra. Je zvýrazněno dřevěným obkladem, který mu dodává dominanci a zároveň plní funkci zábradlí, zatímco prostor pod ním je proměněn v praktický úložný systém.'],
+  p:[]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=n=>'img/'+n+'.jpg';
 const $=id=>document.getElementById(id);
 
-$('grid').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="ph"><img src="${src(p.c)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cap"><span>${esc(p.t)}</span><span>${esc(p.y)}</span></div></a>`).join('');
+$('grid').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="ph"><img src="${src(p.c)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cap"><span>${esc(p.t)}</span><span>${esc(p.k)}</span></div></a>`).join('');
 
 const row=([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
 let homeY=0, wasDet=false;
@@ -182,10 +198,11 @@ function show(){
   if(det){
     const p=P[i], n=P[(i+1)%P.length];
     document.title=p.t+' – studio patro';
-    $('d-t').textContent=p.t; $('d-s').textContent=p.m+', '+p.y;
+    $('d-t').textContent=p.t; $('d-s').textContent=p.m||'';
     $('d-h').src=src(p.c); $('d-h').alt=p.t;
-    $('d-m').innerHTML=[['Místo',p.m],['Rok',p.y],['Typ',p.typ],['Plocha',p.a],['Stav',p.st]].map(row).join('');
-    $('d-p').innerHTML=p.p.map(row).join('');
+    $('d-d').innerHTML=(p.d||[]).map(t=>'<p>'+esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')+'</p>').join('');
+    $('d-m').innerHTML=[['Místo',p.m],['Typ',p.typ]].filter(x=>x[1]).map(row).join('');
+    $('d-p').innerHTML=p.p.map(row).join(''); $('d-pw').hidden=!p.p.length;
     $('d-g').innerHTML=p.g.map((g,j)=>`<figure class="${j===2?'w':''}"><img src="${src(g)}" alt="${esc(p.t)} – fotografie ${j+2}" loading="lazy"></figure>`).join('');
     $('d-n').href='#'+n.id; $('d-n').querySelector('b').textContent=n.t+' →';
     const v=$('v-detail'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
