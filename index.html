@@ -200,7 +200,7 @@ function show(){
     document.title=p.t+' – studio patro';
     $('d-t').textContent=p.t; $('d-s').textContent=p.m||'';
     $('d-h').src=src(p.c); $('d-h').alt=p.t;
-    $('d-d').innerHTML=(p.d||[]).map(t=>'<p>'+esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')+'</p>').join('');
+    $('d-d').innerHTML=(p.d||[]).map(t=>'<p>'+esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')+'</p>').join('');
     $('d-m').innerHTML=[['Místo',p.m],['Typ',p.typ]].filter(x=>x[1]).map(row).join('');
     $('d-p').innerHTML=p.p.map(row).join(''); $('d-pw').hidden=!p.p.length;
     $('d-g').innerHTML=p.g.map((g,j)=>`<figure class="${j===2?'w':''}"><img src="${src(g)}" alt="${esc(p.t)} – fotografie ${j+2}" loading="lazy"></figure>`).join('');
